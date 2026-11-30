@@ -9,6 +9,7 @@ export function GuideSteps({ guide, locale }: { guide: Guide; locale: Locale }) 
   const [copied, setCopied] = useState(false)
   const step = guide.steps[selected]
   const nl = locale === "nl"
+  const example = step.command ?? step.prompt?.[locale]
 
   return (
     <section className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
@@ -29,12 +30,12 @@ export function GuideSteps({ guide, locale }: { guide: Guide; locale: Locale }) 
       <div className="min-w-0 space-y-5 rounded-sm border bg-card p-5 sm:p-7">
         <h2 className="font-display text-3xl font-bold">{step.title[locale]}</h2>
         <p className="leading-relaxed">{step.action[locale]}</p>
-        {step.command && (
+        {example && (
           <div className="rounded-sm border bg-muted p-3">
-            <pre className="overflow-x-auto text-sm"><code>{step.command}</code></pre>
+            <pre className={step.command ? "overflow-x-auto text-sm" : "whitespace-pre-wrap text-sm"}><code>{example}</code></pre>
             <button type="button" className="mt-2 rounded-sm border px-3 py-2 text-sm"
-              onClick={async () => { await navigator.clipboard.writeText(step.command!); setCopied(true) }}>
-              {copied ? (nl ? "Gekopieerd" : "Copied") : (nl ? "Kopieer commando" : "Copy command")}
+              onClick={async () => { await navigator.clipboard.writeText(example); setCopied(true) }}>
+              {copied ? (nl ? "Gekopieerd" : "Copied") : (step.command ? (nl ? "Kopieer commando" : "Copy command") : (nl ? "Kopieer voorbeeldprompt" : "Copy example prompt"))}
             </button>
           </div>
         )}
