@@ -14,8 +14,21 @@ const L = (nl: string, en: string): Localized => ({ nl, en })
 const SUPERPOWERS = "https://github.com/obra/superpowers"
 const SUBAGENTS = "https://code.claude.com/docs/en/sub-agents"
 
-/** How Tiebe works, as generic Claude Code sessions; one tab each in the Werkwijze terminal. */
+/** How Tiebe works, as terminal sessions; one tab each in the Werkwijze terminal. */
 export const sessions: TerminalSession[] = [
+  {
+    label: L("ReelVault", "ReelVault"),
+    cwd: "~/projects/tieboard",
+    lines: [
+      { kind: "prompt", text: L("Vergelijk tien reels met de bestaande Mind-kaarten", "Compare ten reels with the existing Mind cards") },
+      { kind: "tool", text: "Ollama · Gemma 3" },
+      { kind: "result", text: L("9 van 10 leverden een kaart op. De eerste proef vond 2 van 7 bekende repo’s terug.", "9 of 10 produced a card. The first run found 2 of 7 known repositories.") },
+      { kind: "result", text: L("Een overzicht van tien hero-secties werd een samenvatting van één voorbeeldsite.", "A roundup of ten hero sections turned into a summary of one example site.") },
+      { kind: "tool", text: "MCP · Houtini LM / OpenRouter" },
+      { kind: "result", text: L("Houtini lokaal voor privéwerk. Een aparte helper in Codex en Claude Code stuurt openbare tekst naar een gratis model met prijsplafond van $0.", "Local Houtini for private work. A separate helper in Codex and Claude Code sends public text to a free model with a $0 price cap.") },
+      { kind: "done", text: L("Bronregels in de proefversie · GitHub controleert repo’s apart", "Source excerpts in the prototype · GitHub checks repositories separately") },
+    ],
+  },
   {
     label: L("Nieuwe feature", "New feature"),
     cwd: "~/projects/shop",

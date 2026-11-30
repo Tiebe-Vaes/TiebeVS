@@ -1,7 +1,8 @@
 "use client"
 
+import Link from "next/link"
 import dynamic from "next/dynamic"
-import { ArrowUpRightIcon, Gamepad2Icon, LockIcon } from "lucide-react"
+import { ArrowDownIcon, ArrowUpRightIcon, Gamepad2Icon, LockIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
@@ -27,11 +28,13 @@ export function SpecSheet({
   onOpenChange: (open: boolean) => void
 }) {
   const { sheet, catalogue } = labels
+  const mediaFirst = project?.slug === "dashboard" && project.images?.[0]?.endsWith(".mp4")
   return (
     <Dialog open={project !== null} onOpenChange={onOpenChange}>
       {project ? (
-        <DialogContent closeLabel={sheet.close} className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto p-0 sm:max-w-4xl">
-          <div className="grid md:grid-cols-[1.15fr_1fr]">
+        <DialogContent closeLabel={sheet.close} className="max-h-[calc(100dvh-2rem)] grid-cols-[minmax(0,1fr)] gap-0 overflow-y-auto p-0 sm:max-w-4xl">
+          {mediaFirst && <Gallery project={project} sheet={sheet} />}
+          <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
             <FigurePanel project={project} label={(catalogue.figures as Record<string, string>)[project.slug]} />
 
             <div className="flex flex-col gap-5 p-5 md:p-7">
@@ -45,7 +48,7 @@ export function SpecSheet({
 
               <p className="text-base leading-relaxed text-pretty">{project.details[locale]}</p>
 
-              <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5 border-t pt-4 text-sm">
+              <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2.5 border-t pt-4 text-sm">
                 {project.years ? (
                   <>
                     <dt className="font-mono text-xs text-muted-foreground uppercase">{sheet.years}</dt>
@@ -107,6 +110,12 @@ export function SpecSheet({
                     {sheet.noRepo}
                   </span>
                 )}
+                {project.slug === "vinylytics" && (
+                  <Link href={locale === "nl" ? "/gidsen/vinylytics" : "/en/guides/vinylytics"}
+                    className={buttonVariants({ variant: "outline", size: "lg" })}>
+                    {locale === "nl" ? "How-to · Zelf proberen" : "How-to · Try it yourself"}
+                  </Link>
+                )}
                 {project.liveUrl ? (
                   <a
                     href={project.liveUrl}
@@ -121,7 +130,24 @@ export function SpecSheet({
               </div>
             </div>
           </div>
-          {project.images?.length ? <Gallery project={project} sheet={sheet} /> : null}
+          {project.flow && (
+            <section className="flex flex-col gap-4 border-t p-5 md:p-7">
+              <h3 className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
+                {project.flow.title[locale]}
+              </h3>
+              <ol className="mx-auto flex w-full max-w-md flex-col gap-2">
+                {project.flow.steps.map((step, index) => (
+                  <li key={step.en} className="flex flex-col items-center gap-2">
+                    {index > 0 && <ArrowDownIcon aria-hidden="true" className="size-4 text-muted-foreground" />}
+                    <span className="w-full rounded-sm border bg-card px-4 py-2.5 text-center text-sm">
+                      {step[locale]}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+          {!mediaFirst && project.images?.length ? <Gallery project={project} sheet={sheet} /> : null}
         </DialogContent>
       ) : null}
     </Dialog>

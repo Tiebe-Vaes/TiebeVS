@@ -32,6 +32,7 @@ export type Project = {
   team?: Localized
   summary: Localized
   details: Localized
+  flow?: { title: Localized; steps: Localized[] }
   /** Tiebe's own part, shown on team projects. */
   role?: Localized
   tech: string[]

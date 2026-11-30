@@ -99,9 +99,10 @@ function Transcript({
   reduced: boolean;
   newTab: string;
 }) {
+  const [showAll, setShowAll] = useState(false);
   const [at, setAt] = useState({ line: 0, char: 0 });
   const lines = session.lines;
-  const finished = reduced || at.line >= lines.length;
+  const finished = showAll || reduced || at.line >= lines.length;
 
   useEffect(() => {
     if (!play || finished) return;
@@ -112,9 +113,9 @@ function Transcript({
         setAt(
           lineDone
             ? { line: at.line + 1, char: 0 }
-            : { line: at.line, char: at.char + 1 },
+            : { line: at.line, char: Math.min(full.length, at.char + 6) },
         ),
-      lineDone ? 450 : 24,
+      lineDone ? 160 : 20,
     );
     return () => clearTimeout(id);
   }, [at, play, finished, lines, locale]);
@@ -122,7 +123,13 @@ function Transcript({
   const shown = finished ? lines.length : at.line + 1;
 
   return (
-    <div aria-busy={!finished}>
+    <div>
+      {!finished && (
+        <button type="button" onClick={() => setShowAll(true)}
+          className="mb-2 rounded-sm border px-2 py-1 text-xs" style={{ color: INK.text }}>
+          {locale === "nl" ? "Toon alles" : "Show all"}
+        </button>
+      )}
       {lines.slice(0, shown).map((line, i) => {
         const full = lineText(line, locale);
         return (

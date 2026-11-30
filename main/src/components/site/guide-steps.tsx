@@ -1,0 +1,46 @@
+"use client"
+
+import { useState } from "react"
+import type { Guide } from "@/content/guides"
+import type { Locale } from "@/content/types"
+
+export function GuideSteps({ guide, locale }: { guide: Guide; locale: Locale }) {
+  const [selected, setSelected] = useState(0)
+  const [copied, setCopied] = useState(false)
+  const step = guide.steps[selected]
+  const nl = locale === "nl"
+
+  return (
+    <section className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div className="flex flex-col gap-2" role="group" aria-label={nl ? "Kies een stap" : "Choose a step"}>
+        {guide.steps.map((item, i) => (
+          <button
+            key={item.title.en}
+            type="button"
+            aria-pressed={selected === i}
+            onClick={() => { setCopied(false); setSelected(i) }}
+            className="rounded-sm border px-4 py-3 text-left hover:bg-muted aria-pressed:bg-muted"
+          >
+            {guide.kind === "steps" && <span className="mr-2 font-mono text-muted-foreground">{i + 1}.</span>}
+            {item.title[locale]}
+          </button>
+        ))}
+      </div>
+      <div className="min-w-0 space-y-5 rounded-sm border bg-card p-5 sm:p-7">
+        <h2 className="font-display text-3xl font-bold">{step.title[locale]}</h2>
+        <p className="leading-relaxed">{step.action[locale]}</p>
+        {step.command && (
+          <div className="rounded-sm border bg-muted p-3">
+            <pre className="overflow-x-auto text-sm"><code>{step.command}</code></pre>
+            <button type="button" className="mt-2 rounded-sm border px-3 py-2 text-sm"
+              onClick={async () => { await navigator.clipboard.writeText(step.command!); setCopied(true) }}>
+              {copied ? (nl ? "Gekopieerd" : "Copied") : (nl ? "Kopieer commando" : "Copy command")}
+            </button>
+          </div>
+        )}
+        <p className="border-l-2 border-current pl-3"><strong>{nl ? "Controle" : "Check"}.</strong> {step.check[locale]}</p>
+        {step.link && <a className="inline-block underline underline-offset-4" href={step.link.url}>{step.link.label} ↗</a>}
+      </div>
+    </section>
+  )
+}

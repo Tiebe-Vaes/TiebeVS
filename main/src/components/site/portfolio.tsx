@@ -102,6 +102,10 @@ export async function Portfolio({ locale }: { locale: Locale }) {
 
           <section aria-labelledby="playing-title" className="flex flex-col gap-10">
             <SectionHeading id="playing-title" title={t.playing.title} intro={t.playing.intro} />
+            <Link className={buttonVariants({ variant: "outline", size: "lg", className: "self-start" })}
+              href={locale === "nl" ? "/gidsen/werkwijze" : "/en/guides/werkwijze"}>
+              {locale === "nl" ? "How-to · Zet mijn werkwijze op" : "How-to · Set up my workflow"}
+            </Link>
             <WorkflowTerminal sessions={sessions} locale={locale} t={t.playing} />
           </section>
 
