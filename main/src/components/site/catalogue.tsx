@@ -1,6 +1,7 @@
 "use client"
 
 import dynamic from "next/dynamic"
+import type { ReactNode } from "react"
 import { PlayIcon } from "lucide-react"
 import type { Dictionary } from "@/content/dictionary"
 import type { Locale, Project } from "@/content/types"
@@ -95,8 +96,8 @@ function Row({ project, locale, label }: { project: Project; locale: Locale; lab
   )
 }
 
-/** Two featured projects, then the rest as compact rows; every project keeps its line figure. */
-export function Catalogue({ projects, locale, t }: { projects: Project[]; locale: Locale; t: Dictionary["catalogue"] }) {
+/** Featured projects, a showcase slot, and compact rows for the rest. */
+export function Catalogue({ projects, locale, t, afterFeatured }: { projects: Project[]; locale: Locale; t: Dictionary["catalogue"]; afterFeatured?: ReactNode }) {
   const labels: Record<string, string> = t.figures
   const featured = projects.filter((p) => p.featured)
   const rest = projects.filter((p) => !p.featured)
@@ -115,6 +116,8 @@ export function Catalogue({ projects, locale, t }: { projects: Project[]; locale
           <Featured key={p.slug} project={p} locale={locale} label={labels[p.slug] ?? p.name} video={t.video} />
         ))}
       </ol>
+
+      {afterFeatured}
 
       <ol className="flex flex-col border-t" aria-label={t.more}>
         {rest.map((p) => (

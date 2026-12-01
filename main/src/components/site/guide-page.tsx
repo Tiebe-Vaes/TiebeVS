@@ -3,7 +3,7 @@ import type { Guide } from "@/content/guides"
 import type { Locale } from "@/content/types"
 import { GuideSteps } from "./guide-steps"
 
-export function GuidePage({ guide, locale, slug }: { guide: Guide; locale: Locale; slug: string }) {
+export function GuidePage({ guide, locale, slug, initialStep = 0 }: { guide: Guide; locale: Locale; slug: string; initialStep?: number }) {
   const nl = locale === "nl"
   return (
     <main id="main" className="mx-auto max-w-5xl px-4 py-12 sm:px-8 sm:py-20">
@@ -15,7 +15,7 @@ export function GuidePage({ guide, locale, slug }: { guide: Guide; locale: Local
         <h1 className="text-balance font-display text-4xl font-bold sm:text-6xl">{guide.title[locale]}</h1>
         <p className="text-lg leading-relaxed text-muted-foreground">{guide.intro[locale]}</p>
       </header>
-      <GuideSteps guide={guide} locale={locale} />
+      <GuideSteps key={initialStep} guide={guide} locale={locale} initialStep={initialStep} />
     </main>
   )
 }

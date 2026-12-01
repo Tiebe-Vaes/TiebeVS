@@ -17,7 +17,7 @@ const SUBAGENTS = "https://code.claude.com/docs/en/sub-agents"
 /** How Tiebe works, as terminal sessions; one tab each in the Werkwijze terminal. */
 export const sessions: TerminalSession[] = [
   {
-    label: L("ReelVault", "ReelVault"),
+    label: L("TieBoard", "TieBoard"),
     cwd: "~/projects/tieboard",
     lines: [
       { kind: "prompt", text: L("Vergelijk tien reels met de bestaande Mind-kaarten", "Compare ten reels with the existing Mind cards") },

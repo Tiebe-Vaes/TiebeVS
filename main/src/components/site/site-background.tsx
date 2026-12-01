@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic"
 import { useTheme } from "next-themes"
+import { useSyncExternalStore } from "react"
 
 // WebGL (ogl) loads after the page; until then the plain ground of the page shows.
 const Topography = dynamic(() => import("@/components/reactbits/Topography"), { ssr: false })
@@ -12,10 +13,13 @@ const COLORS = {
   dark: { lowColor: "#1e3449", midColor: "#36536e", highColor: "#7096b6", opacity: 0.55 },
 }
 
+const subscribe = () => () => {}
+
 /** React Bits Topography as a fixed background behind the whole site. */
 export function SiteBackground() {
   const { resolvedTheme } = useTheme()
-  if (!resolvedTheme) return null
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false)
+  if (!mounted || !resolvedTheme) return null
   const colors = COLORS[resolvedTheme === "dark" ? "dark" : "light"]
 
   return (

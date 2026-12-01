@@ -1,8 +1,9 @@
 import { GuidePage } from "@/components/site/guide-page"
-import { workflowGuide } from "@/content/guides"
+import { workflowGuide, workflowGuideStep } from "@/content/guides"
 
 export const metadata = { title: workflowGuide.title.nl }
 
-export default function Page() {
-  return <GuidePage guide={workflowGuide} locale="nl" slug="werkwijze" />
+export default async function Page({ searchParams }: { searchParams: Promise<{ step?: string | string[] }> }) {
+  const { step } = await searchParams
+  return <GuidePage guide={workflowGuide} locale="nl" slug="werkwijze" initialStep={workflowGuideStep(step)} />
 }

@@ -4,8 +4,8 @@ import { useState } from "react"
 import type { Guide } from "@/content/guides"
 import type { Locale } from "@/content/types"
 
-export function GuideSteps({ guide, locale }: { guide: Guide; locale: Locale }) {
-  const [selected, setSelected] = useState(0)
+export function GuideSteps({ guide, locale, initialStep }: { guide: Guide; locale: Locale; initialStep: number }) {
+  const [selected, setSelected] = useState(initialStep)
   const [copied, setCopied] = useState(false)
   const step = guide.steps[selected]
   const nl = locale === "nl"

@@ -1,0 +1,59 @@
+/* Palette from the private TVerse chat on tvs. */
+.palette {
+  color-scheme: dark;
+  --tv-canvas: #111014;
+  --tv-text: #f5f2f8;
+  --tv-muted: #b6aebf;
+  --tv-border: #34303a;
+  --tv-surface: #201d24;
+  --tv-accent: #e6daf8;
+  --tv-header: #161419;
+  --tv-header-border: #2a252e;
+  --tv-composer: #211e26;
+  --tv-composer-border: #433948;
+  --tv-source: #27212d;
+  --tv-hover: #302836;
+  --tv-send: #eadcf9;
+  --tv-send-text: #241d2c;
+  --tv-focus: #c6a9f4;
+}
+
+.metaballs {
+  position: relative;
+  isolation: isolate;
+  width: 5.2rem;
+  height: 2rem;
+  flex: 0 0 5.2rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #000;
+  filter: contrast(11);
+  mix-blend-mode: screen;
+}
+.metaballs i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: .66rem;
+  height: .66rem;
+  border-radius: 50%;
+  margin: -.33rem;
+  background: #fff;
+  filter: blur(2px);
+  transform: translate(var(--x), var(--y));
+  animation: orbit 3.9s var(--offset) ease-in-out infinite alternate;
+}
+.metaballs i:nth-child(1) { --x: -.97rem; --y: -.22rem; --offset: -2.7s; }
+.metaballs i:nth-child(2) { --x: -.51rem; --y: .14rem; --offset: -1s; }
+.metaballs i:nth-child(3) { --x: 0rem; --y: -.18rem; --offset: -.3s; }
+.metaballs i:nth-child(4) { --x: .55rem; --y: .24rem; --offset: -1.6s; }
+.metaballs i:nth-child(5) { --x: 1.03rem; --y: -.07rem; --offset: -3.2s; }
+.metaballs[data-phase="searching"] i { animation-duration: .7s; }
+.metaballs[data-phase="answering"] i { animation-duration: 1.3s; }
+@keyframes orbit {
+  from { transform: translate(var(--x), var(--y)); }
+  to { transform: translate(calc(var(--x) * 1.65), calc(var(--y) * -1.7)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .metaballs i { animation: none; }
+}

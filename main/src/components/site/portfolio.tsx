@@ -18,6 +18,8 @@ import { LazyHeatmap } from "./lazy-heatmap"
 import { HangTag } from "./hang-tag"
 import { LanguageMeter } from "./language-meter"
 import { RouteProfile } from "./route-profile"
+import { TverseDemo } from "./tverse-demo"
+import { WorkflowRoute } from "./workflow-route"
 import { WorkflowTerminal } from "./workflow-terminal"
 import { SplitWords } from "./reveal"
 import { LinkedInIcon, TechIcon } from "./tech-icon"
@@ -96,24 +98,19 @@ export async function Portfolio({ locale }: { locale: Locale }) {
             />
           </div>
 
-          <Catalogue projects={projects} locale={locale} t={t.catalogue} />
+          <Catalogue projects={projects} locale={locale} t={t.catalogue} afterFeatured={<TverseDemo locale={locale} />} />
 
-          <About locale={locale} t={t} />
-
-          <section aria-labelledby="playing-title" className="flex flex-col gap-10">
+          <section id="workflow" aria-labelledby="playing-title" className="flex scroll-mt-24 flex-col gap-8">
             <SectionHeading id="playing-title" title={t.playing.title} intro={t.playing.intro} />
-            <Link className={buttonVariants({ variant: "outline", size: "lg", className: "self-start" })}
-              href={locale === "nl" ? "/gidsen/werkwijze" : "/en/guides/werkwijze"}>
-              {locale === "nl" ? "How-to · Zet mijn werkwijze op" : "How-to · Set up my workflow"}
-            </Link>
+            <WorkflowRoute locale={locale} />
             <WorkflowTerminal sessions={sessions} locale={locale} t={t.playing} />
           </section>
 
-          <section aria-labelledby="gear-title" className="flex flex-col gap-10">
+          <About locale={locale} t={t} />
+
+          <section id="stack" aria-labelledby="gear-title" className="flex scroll-mt-24 flex-col gap-6 sm:gap-10">
             <SectionHeading id="gear-title" title={t.gear.title} intro={t.gear.intro} />
-            <div data-reveal>
-              <GearBoard groups={skillGroups.map((g) => ({ label: g.label[locale], items: g.items }))} />
-            </div>
+            <GearBoard groups={skillGroups.map((g) => ({ label: g.label[locale], items: g.items }))} />
           </section>
 
           <GithubSection t={t.github} days={contributions} />
@@ -138,14 +135,15 @@ export async function Portfolio({ locale }: { locale: Locale }) {
 function SiteHeader({ t }: { t: Dictionary }) {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 max-[360px]:h-auto max-[360px]:flex-col max-[360px]:items-stretch max-[360px]:gap-1 max-[360px]:pt-2 sm:px-8">
         <Link href={t.switchLocale.lang === "en" ? "/" : "/en"} className="font-display text-xl font-bold">
           Tiebe Vaes
         </Link>
-        <nav aria-label="Primary" className="flex items-center gap-1 text-sm">
+        <nav aria-label="Primary" className="flex items-center gap-1 text-sm max-[360px]:justify-between max-[360px]:gap-0">
           <a href="#catalogue" className="rounded-sm px-2 py-2 hover:bg-muted sm:px-3">
             {t.nav.catalogue}
           </a>
+          <a href="#tverse" className="rounded-sm px-2 py-2 hover:bg-muted sm:px-3">TVerse</a>
           <a href="#about" className="hidden rounded-sm px-3 py-2 hover:bg-muted sm:inline-block">
             {t.nav.about}
           </a>

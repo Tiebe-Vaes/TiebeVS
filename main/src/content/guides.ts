@@ -50,6 +50,11 @@ export const workflowGuide: Guide = {
   ],
 }
 
+export function workflowGuideStep(value: string | string[] | undefined) {
+  const step = typeof value === "string" && /^\d+$/.test(value) ? Number(value) - 1 : 0
+  return step >= 0 && step < workflowGuide.steps.length ? step : 0
+}
+
 export const vinylyticsGuide: Guide = {
   title: l("Probeer Vinylytics met je eigen luistergeschiedenis", "Try Vinylytics with your own listening history"),
   intro: l("Vraag je uitgebreide luistergeschiedenis op bij Spotify. Kies daarna waar je gegevens mogen staan.", "Request your Extended Streaming History from Spotify, then choose where your data should live."),

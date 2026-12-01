@@ -2,6 +2,35 @@ import type { Project } from "./types"
 
 export const projects: Project[] = [
   {
+    artNo: "04",
+    slug: "dashboard",
+    featured: true,
+    figure: "Plot",
+    kind: "web",
+    name: "TieBoard",
+    category: { nl: "Persoonlijk dashboard · self-hosted AI", en: "Personal dashboard · self-hosted AI" },
+    years: "2026",
+    summary: {
+      nl: "Mijn dagelijks dashboard voor agenda, taken, training en luistergeschiedenis. In Mind bewaar ik notities, links en ideeën op één plek.",
+      en: "My daily dashboard for calendar events, tasks, training, and listening history. Mind gives me one place to keep notes, links, and ideas.",
+    },
+    details: {
+      nl: "In Today zie ik agenda en taken samen. Training, muziek en gezondheidsstatistieken hebben eigen weergaven. In Mind kan ik notities, links en repos terugvinden. Deel ik een reel vanaf mijn gsm, dan verwerkt een Ubuntu-worker die op de achtergrond en vult hij dezelfde Mind-kaart aan met een samenvatting, tags en een eventueel geverifieerde GitHub-repo.",
+      en: "Today brings my calendar and tasks together. Training, music, and health stats have their own views. In Mind I can find notes, links, and repositories again. When I share a reel from my phone, an Ubuntu worker processes it in the background and adds a summary, tags, and any verified GitHub match to the same Mind card.",
+    },
+    flow: {
+      title: { nl: "Van gedeelde reel naar Mind", en: "From a shared reel to Mind" },
+      steps: [
+        { nl: "Gsm · deel een reel", en: "Phone · share a reel" },
+        { nl: "TieBoard · zet de kaart in de Neon-wachtrij", en: "TieBoard · queue the card in Neon" },
+        { nl: "Ubuntu-worker · transcriptie, OCR en samenvatting", en: "Ubuntu worker · transcription, OCR and summary" },
+        { nl: "Mind · werk dezelfde kaart bij", en: "Mind · update the same card" },
+      ],
+    },
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Python", "Whisper", "Ollama", "systemd"],
+    images: ["/tieboard-overview.mp4", "/tieboard-today.webp", "/tieboard-mind.webp", "/tieboard-stats.webp"],
+  },
+  {
     artNo: "01",
     slug: "vinylytics",
     featured: true,
@@ -71,35 +100,6 @@ export const projects: Project[] = [
     },
     tech: ["TypeScript", "Next.js", "React", "Java", "Spring Boot", "MySQL", "Traefik", "Docker"],
     images: ["/GSLSS.webp", "/GSLSS2.webp", "/GSLSS3.webp"],
-  },
-  {
-    artNo: "04",
-    slug: "dashboard",
-    featured: true,
-    figure: "Plot",
-    kind: "web",
-    name: "TieBoard & ReelVault",
-    category: { nl: "Persoonlijk dashboard · self-hosted AI", en: "Personal dashboard · self-hosted AI" },
-    years: "2026",
-    summary: {
-      nl: "Deel een reel vanaf je gsm. Een hergebruikte Ubuntu-laptop verwerkt die op de achtergrond en vult dezelfde Mind-kaart aan met een samenvatting, tags en eventuele GitHub-repo’s.",
-      en: "Share a reel from your phone. A repurposed Ubuntu laptop processes it in the background and adds a summary, tags and any matching GitHub repositories to the same Mind card.",
-    },
-    details: {
-      nl: "TieBoard begon als mijn dagdashboard voor agenda, training en taken. Voor ReelVault gebruik ik de geïnstalleerde webapp om een reel te delen. TieBoard draait op Vercel met een wachtrij in Neon. Thuis haalt een Ubuntu-worker één video tegelijk op, combineert een Whisper-transcript met tekst uit videoframes en maakt lokaal een Nederlandse samenvatting met Ollama. Voor duidelijke GitHub-matches controleert de worker de repo via de GitHub-API. Het resultaat gaat terug naar de oorspronkelijke kaart. Ik heb het proces onderbroken en hervat zonder dubbele kaart en gecontroleerd dat de worker na een reboot weer opstart.",
-      en: "TieBoard started as my daily dashboard for calendar events, training and tasks. I use the installed web app to share reels with ReelVault. TieBoard runs on Vercel with a queue in Neon. At home, an Ubuntu worker picks up one video at a time, combines a Whisper transcript with text from video frames, and generates a Dutch summary locally with Ollama. The worker checks clear repository matches through the GitHub API. The result goes back to the original card. I interrupted and resumed processing without creating a duplicate card and verified that the worker came back after a reboot.",
-    },
-    flow: {
-      title: { nl: "Van gedeelde reel naar Mind", en: "From a shared reel to Mind" },
-      steps: [
-        { nl: "Gsm · deel een reel", en: "Phone · share a reel" },
-        { nl: "TieBoard · zet de kaart in de Neon-wachtrij", en: "TieBoard · queue the card in Neon" },
-        { nl: "Ubuntu-worker · transcriptie, OCR en samenvatting", en: "Ubuntu worker · transcription, OCR and summary" },
-        { nl: "Mind · werk dezelfde kaart bij", en: "Mind · update the same card" },
-      ],
-    },
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "Python", "Whisper", "Ollama", "systemd"],
-    images: ["/tieboard-reelvault.mp4", "/tieboard-mind.webp", "/tieboard-today.webp", "/tieboard-stats.webp"],
   },
   {
     artNo: "05",
