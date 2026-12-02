@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google"
 import { ThemeProvider } from "next-themes"
+import { Analytics } from "@vercel/analytics/next"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { RevealObserver } from "@/components/site/reveal"
 import { SiteBackground } from "@/components/site/site-background"
@@ -77,6 +78,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
           <TooltipProvider>{children}</TooltipProvider>
           <RevealObserver />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )
